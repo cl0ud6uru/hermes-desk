@@ -1,0 +1,33 @@
+# General examples for the local similarity model, not an exact command list.
+# Contrast calling it a day with ordinary acknowledgements or completing a task.
+leaving = [
+  "I'm done", "we are finished here", "I am all set for now",
+  "that's it for today", "that's all I needed", "I have everything I need",
+  "that answers all my questions", "that is plenty for now", "I have no further questions",
+  "that about does it for me", "that wraps it up", "let us finish our chat",
+  "I should head out", "we will chat later", "that covers everything",
+  "nothing else", "that will be all", "that is it for me",
+  "we can call it a day", "I will let you go", "gotta run",
+  "we can disconnect", "take care", "catch you later",
+  "see ya", "you can go back to sleep", "I need nothing else",
+  "no more questions", "that should do it", "we can wrap up now",
+  "let's leave it there", "we can end the conversation", "you can hang up now",
+  "goodbye", "talk to you later", "see you soon",
+  "I've got to go", "have a good evening", "let's wrap this up",
+  "we're good for now", "I'll talk to you some other time", "that takes care of all my questions",
+]
+
+staying = [
+  "I'm good", "okay", "thank you for helping",
+  "I understand", "that works", "that is correct",
+  "I am done cooking", "I'm finished with my work", "the task is done",
+  "are we done", "I am not done", "I need more help",
+  "that's all I know", "is that all", "that's all I have",
+  "I need to sleep", "I might be done", "I want to go home",
+  "our next call", "I have all the details", "I have nothing else to add",
+  "I am all set to go", "later today", "I have a question",
+  "I have to go to work", "tell me more", "wait a minute",
+  "good morning", "we can talk right now", "let's start talking",
+  "I have finished shopping", "I'm ready to get started", "the conversation is about to start",
+  "call me later",
+]

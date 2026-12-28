@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hermes Desk</title>
+<style nonce="__NONCE__">
+:root{color-scheme:light;--ink:#142e27;--green:#087248;--line:#d9e1da;--quiet:#566a62;--mint:#bbf5b4;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:#f3f6f1;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p,fieldset,legend,figure{padding:0;margin:0}button,select,input{font:inherit;color:inherit;accent-color:var(--green)}button,select{border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;min-height:42px}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;padding:0 14px;transition:background .15s,transform .1s;white-space:nowrap;touch-action:manipulation}button:enabled:hover{background:#edf6ed}button:enabled:active{transform:scale(.97)}:is(button,select,input):disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,label:has(:focus-visible){outline:3px solid #41aa82;outline-offset:4px}svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tiny{font-size:12px;color:var(--quiet);font-weight:500}.icon{display:inline-flex;align-items:center;gap:6px}.icon svg{width:15px;height:15px}main{max-width:676px;margin:0 auto;padding:clamp(15px,4.5vw,32px) clamp(12px,4vw,28px) 20px}header{margin:0 2px 21px}h1{display:flex;align-items:center;gap:10px;font-size:clamp(21px,4.6vw,26px);letter-spacing:-1px;font-weight:690}h1 svg{width:35px;height:35px;color:var(--green);stroke-width:2.7}h2,.heading,legend{font-size:16px;font-weight:650;letter-spacing:-.28px}.mic{background:#e6ece6;color:#425c50;border:1px solid #d8e3da;font-size:12px;line-height:1;padding:7px 10px;border-radius:25px;font-weight:600}.mic.alert{background:#fff5d6;color:#824508}
+.console{position:relative;isolation:isolate;overflow:hidden;display:block;border-radius:23px;background:radial-gradient(ellipse at 85% 0%,#275949,transparent 62%),#103e32;color:#f8fff9;padding:21px 24px 14px;box-shadow:0 7px 15px #2349360d,inset 0 1px 0 #ffffff1f}.console .device{font-size:14px;letter-spacing:.05px;display:flex;align-items:center;gap:9px;font-weight:580}.dot{display:block;height:8px;width:8px;border-radius:100%;background:#cad9cf;box-shadow:0 0 0 4px #ffffff10}.up .dot{background:#9ff2a5;box-shadow:0 0 0 4px #a5f7bf17}.level{display:flex;align-items:baseline;gap:13px;margin:12px 0 5px}.level output{font-size:clamp(48px,11vw,67px);font-weight:550;letter-spacing:-3px;line-height:1.15}.level small{font-size:.53em;color:var(--mint);letter-spacing:-1px;margin-left:4px}.level label{color:#c1dace;font-size:14px}.ctrl{display:flex;align-items:center;gap:15px}.console button{background:#ffffff0d;color:#f3fff7;border-color:#ffffff38;min-width:40px;min-height:40px;padding:0 8px}.console button:enabled:hover{background:#ffffff26}.console .ctrl button{border-radius:50%}.console :focus-visible{outline-color:#ddf8b6}.console .meta{margin:9px -6px -3px}.console .meta button{background:none;color:#d8ecdd;min-height:34px;border:0;font-size:13px;font-weight:500}.console .meta button:hover{color:#fff;background:#ffffff0d}.console .meta button svg{width:16px;height:16px}
+input[type=range]{--value:50%;--active:#12744f;--rail:#dde6e0;--knob:white;--rim:#1b7651;--size:20px;position:relative;z-index:1;display:block;min-width:0;width:100%;height:38px;border-radius:8px;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--active) 0 var(--value),var(--rail) var(--value) 100%) center/100% 6px no-repeat;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:var(--size);height:var(--size);border:2px solid var(--rim);border-radius:50%;background:var(--knob);box-shadow:0 2px 5px #102c2630}input[type=range]::-moz-range-thumb{width:var(--size);height:var(--size);box-sizing:border-box;border:2px solid var(--rim);border-radius:50%;background:var(--knob)}#volume,#chirp_volume{--active:var(--mint);--rail:#ffffff3b;--size:23px;--rim:#f9fff9;--value:6%;background-size:100% 8px}
+.disc{z-index:-1;pointer-events:none;position:absolute;top:-18px;right:18px;width:155px;height:155px;border-radius:50%;background:radial-gradient(circle at 48% 40%,#244d44,#13382e 68%,#376050 69%,#1d4035 71%);box-shadow:inset 0 0 0 1px #86ba9936,0 13px 23px #06261d59;transform:rotate(-12deg)}.disc:before,.disc:after{content:"";position:absolute;border-radius:100%;inset:9px;border:1px solid #84bf9952}.disc:after{inset:21px;background:radial-gradient(circle,#0b291f 1.1px,#42716082 1.6px,transparent 1.8px) 50% 50%/5px 5px;border:1px solid #93c1ac1c;box-shadow:inset 0 0 12px #061e17aa}.disc b{position:absolute;bottom:13px;width:19px;height:3px;background:#b4f7b3;border-radius:3px;left:calc(50% - 10px);box-shadow:0 0 6px #7efa9d}.speaking .disc:before{border-color:#b3f9bd;animation:breathe .8s ease-in-out alternate infinite}.speaking .disc b{box-shadow:0 0 8px 3px #8feaa6}.speaking .dot{animation:breathe .8s alternate infinite}@keyframes breathe{from{opacity:.5}to{opacity:1;box-shadow:0 0 12px #a2ffbb}}
+.card{padding:19px 22px;background:#fff;border:1px solid #dfe6de;border-radius:21px;margin-top:15px;box-shadow:0 4px 12px #23493605}fieldset{min-width:0;border:0}legend{width:100%}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 18px}.choice{border:1px solid var(--line);position:relative;display:flex;flex-direction:column;padding:12px 13px;border-radius:14px;cursor:pointer;background:#fcfdfb}.choice input{width:17px;height:17px;position:absolute;top:12px;right:12px;margin:0;cursor:pointer}.choice .name{font-size:16px;font-weight:640;letter-spacing:-.25px}.choice .accent{font-size:12px;color:var(--quiet)}.choice:has(:checked){background:#edf8ef;border-color:#14734d;box-shadow:inset 0 0 0 .5px #14734d}.choice:hover{border-color:#65a482}.choice:has(:disabled){cursor:not-allowed}.choice svg{height:23px;width:34px;color:#688476;stroke-width:2.7;margin-bottom:5px}.choice:has(:checked) svg{color:var(--green)}.speed{margin-top:2px}.speed output{font-size:14px;color:var(--green);font-weight:670}#speed{height:34px}.speed-meta,.speed-meta button{font-size:12px;color:var(--quiet);font-weight:500}.speed-meta button{min-height:26px;background:none;border:none;text-decoration:underline;text-decoration-color:#adbbb1;text-underline-offset:3px;padding:0 8px}.speed-meta button:disabled{opacity:1;text-decoration:none}.sample{border-top:1px solid #e5ebe5;margin-top:14px;padding-top:15px}.sample select{min-height:34px;font-size:13px;max-width:55%;padding:0 6px;background:#f7f9f6;border-radius:9px}.phrase{font-size:15px;line-height:1.45;color:#43584e;margin:9px 0 0;min-height:1.45em}.actions{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:17px}.actions button{min-height:50px;font-weight:650;font-size:15px}.primary{background:#096d47;color:#fff;border:0}.primary:enabled:hover{background:#065838}.primary.stop,.primary.stop:enabled:hover{background:#ad3929}.foot{margin:11px 2px 0;font-size:12.5px;color:var(--quiet);gap:5px;flex-wrap:wrap}#message{font-weight:550;color:var(--green)}#message.error{color:#a23b27}.guard{font-size:14px;padding:12px;color:#783c04;background:#fff5de;border-radius:10px;margin:13px 0 2px;display:flex;align-items:center;gap:7px}.guard input{width:18px;height:18px;flex:none}footer{text-align:center;font-size:12px;color:#64746b;padding:14px 3px 0}footer svg{vertical-align:middle;width:14px;height:14px}noscript{display:block;padding:18px}
+@media(max-width:500px){.card{padding:16px}.console{padding:18px 18px 12px}.choices{gap:7px;margin-bottom:14px}.choice{padding:10px}.choice input{top:11px;right:9px;width:15px;height:15px}.choice svg{width:26px;height:18px}.choice .name{font-size:15px}.disc{width:123px;height:123px;right:10px;top:-8px}.disc:after{inset:20px}.disc b{bottom:12px}header{margin-bottom:15px}.level{margin:14px 0 7px}.ctrl{gap:12px}.actions button{font-size:14px;padding:0 6px}.foot{align-items:flex-start}.sample{margin-top:10px;padding-top:12px}}
+@media(max-width:365px){.disc{width:100px;height:100px;right:6px;top:0}.choice{padding:9px 7px}.choice input{right:6px}.choice .accent{font-size:11px}.card{padding:13px}.console{padding:16px 14px 12px}.console .device{font-size:13px}.mic{font-size:11px}.actions{grid-template-columns:1.2fr 1fr}h1{gap:6px}h1 svg{width:27px}.choice svg{width:23px}}
+@media(max-width:308px){.disc,.choice svg{display:none}.choices{grid-template-columns:1fr}.row{flex-wrap:wrap}.actions{grid-template-columns:1fr}.choice input{top:16px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+.chirps{border-top:1px solid #ffffff30;margin-top:12px;padding:13px 0 4px}
+.chirp-head{margin-bottom:9px;flex-wrap:wrap;gap:8px}.chirp-head label{font-size:15px;font-weight:600}.chirp-head output{color:var(--mint);margin-left:7px;font-size:18px;font-weight:650}.chirp-head p{color:#c1dace;font-size:12px}
+#testChirp{border-color:#c2facc66;color:#ecfff2;min-height:37px;padding:0 13px;font-size:13px;background:#bcf7ca12}#testChirp:enabled:hover{background:#bcf7ca33}#testChirp svg{width:16px;height:16px}#testChirp.stop{color:white;background:#ad3929}
+.console .guard{font-size:13px;margin:10px 0 0;padding:8px 10px}.console .guard input{margin:0}.console .guard:has(:focus-visible){outline-color:#fff}
+#muteNote{color:#ffebbb;margin-top:10px;font-size:13px}#chirpFeedback:not(:empty){display:block;margin-top:7px;color:var(--mint);font-size:13px}#chirpFeedback.error:not(:empty){color:#ffdecf}
+@media(max-width:400px){.disc{width:103px;height:103px;right:6px;top:-5px}.level{gap:9px}.level label{font-size:13px}.chirp-head label{font-size:14px}.chirp-head output{font-size:16px;margin-left:4px}#testChirp{padding:0 9px;gap:5px}}
+@media(max-width:350px){.disc{display:none}.chirp-head p{font-size:11px}#testChirp svg{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="row"><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13v6M8 8v16M13 3v26M18 11v10M23 6v20M28 13v6"/></svg>Hermes Desk</h1><span class="mic icon" id="micBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M5 10v2a7 7 0 0011.2 5.6M12 19v3M9 22h6M19 10v2l-.2 1.6M9 9v3a3 3 0 005.1 2.1M15 9V5a3 3 0 00-5.9-.8"/></svg><span id="mic">Checking mic</span></span></header>
+<noscript>Turn on JavaScript to control your Dell.</noscript>
+<section class="console" id="console" aria-label="Speaker output"><div class="disc" aria-hidden="true"><b></b></div>
+<div class="device"><i class="dot"></i>Dell MH3021P</div>
+<div class="level"><output for="volume"><span id="level">3</span><small>%</small></output><label for="volume">Voice volume</label></div>
+<div class="ctrl"><button type="button" id="down" aria-label="Voice volume down one percent" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input id="volume" type="range" min="0" max="50" value="3" step="1" disabled><button type="button" id="up" aria-label="Voice volume up one percent" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<div class="meta row"><button id="mute" disabled><svg viewBox="0 0 24 24"><path d="M11 4L5 9H2v6h3l6 5zM16 10l5 5m0-5-5 5"/></svg><span id="mutelabel">Mute voice</span></button><button id="reset" aria-label="Reset voice volume to 3%" disabled><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .75 6"/></svg>Reset to 3%</button></div>
+<label hidden class="guard" id="guard"><input id="approve" type="checkbox"><span id="caution"></span></label>
+<div class="chirps">
+  <div class="row chirp-head">
+    <div><label for="chirp_volume">Chirp volume</label><output id="chirpLevel" for="chirp_volume">3%</output><p id="chirpHint">Wake and hang-up tones</p></div>
+    <button type="button" id="testChirp" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="chirpIcon" d="M6 4l13 8-13 8Z" fill="currentColor"/></svg><span id="chirpLabel">Test chirp</span></button>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="chirpDown" aria-label="Chirp volume down one percent" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <input id="chirp_volume" type="range" min="0" max="50" value="3" step="1" aria-describedby="chirpHint" disabled>
+    <button type="button" id="chirpUp" aria-label="Chirp volume up one percent" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <label hidden class="guard" id="chirpGuard"><input id="approveChirp" type="checkbox"><span id="chirpCaution"></span></label>
+  <span id="chirpFeedback"></span>
+</div>
+<p id="muteNote" hidden>Set both levels above 0% to start a mic session.</p>
+</section>
+<section class="card" aria-label="Speech controls">
+<fieldset id="voices"><legend><span class="row"><span>Piper voice</span><span class="tiny icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>On the Dell</span></span></legend><div id="choices" class="choices"></div></fieldset>
+<div class="speed"><div class="row"><label class="heading" for="speed">Speaking speed</label><output for="speed" id="rate">1.00×</output></div><input id="speed" type="range" min="75" max="125" value="100" step="1" disabled><div class="row speed-meta"><span>0.75×</span><button id="normal" disabled>Normal</button><span>1.25×</span></div></div>
+<div class="sample"><div class="row"><label class="heading" for="sample">Test phrase</label><select id="sample" disabled><option value="hello">Greeting</option><option value="count">Sound check</option><option value="long">Longer sample</option></select></div><p class="phrase" id="phrase"></p></div>
+<div class="actions"><button class="primary" id="test" disabled><svg viewBox="0 0 24 24" fill="none"><path id="playicon" d="M6 4l13 8-13 8Z" fill="currentColor"/></svg><span id="playlabel">Test voice</span></button><button id="save" disabled>Save settings</button></div>
+<div class="row foot"><span role="status" aria-live="polite" id="message">Connecting to the Dell…</span><span id="dirty"></span></div>
+</section>
+<footer>Tests play on the Dell, not your browser. They never turn on the mic.<br>Both levels apply to your next session. Voice choice and speed are for Piper.</footer>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const $=id=>document.getElementById(id);
+const keys=['volume','chirp_volume','speed','voice'];
+const busyStates=['preparing','playing','stopping'];
+let data=null, draft=null, token='', online=false, working=false, reading=false, timer=null, lastVolume=3, notice='', error=false, serial=0;
+const busy=()=>data&&busyStates.includes(data.playback);
+const changed=()=>data&&keys.some(k=>draft[k]!==data.settings[k]);
+function say(text,isError=false){notice=text;error=isError}
+function addVoices(voices){
+ const box=$('choices');box.replaceChildren();
+ const shapes=[[6,15,10,21,12,16,7],[11,20,14,8,16,12,5],[4,12,19,10,15,21,8]];
+ for(const [i,v] of voices.entries()){
+  const label=document.createElement('label');label.className='choice';
+  const radio=document.createElement('input');radio.type='radio';radio.name='voice';radio.value=v.id;
+  radio.addEventListener('change',()=>edit('voice',v.id));
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 34 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',shapes[i%3].map((h,j)=>`M${2+j*5} ${12-h/2}v${h}`).join(''));svg.append(p);
+  const name=document.createElement('span'),accent=document.createElement('span');name.className='name';name.textContent=v.name;accent.className='accent';accent.textContent=v.accent;
+  label.append(radio,svg,name,accent);box.append(label);
+ }
+}
+function meter(id,v,desc){const el=$(id);el.value=v;el.style.setProperty('--value',`${100*(v-(+el.min))/(+el.max-(+el.min))}%`);el.setAttribute('aria-valuetext',desc)}
+function previewButton(id,icon,label,caption,stop,canTest){
+ const button=$(id);
+ button.disabled=working||!online||(busy()?!stop||data.playback==='stopping':!canTest);
+ button.classList.toggle('stop',!!stop);
+ $(icon).setAttribute('d',stop?'M5 5h14v14H5Z':'M6 4l13 8-13 8Z');
+ $(label).textContent=stop?'Stop test':caption;
+}
+function update(){
+ if(!draft){$('message').textContent=notice||'Connecting to the Dell…';$('message').classList.toggle('error',error);return}
+ const {volume,chirp_volume:chirp,voice,speed}=draft, active=busy(),locked=!online||working||active;
+ const voiceOK=volume<=10||$('approve').checked, chirpOK=chirp<=10||$('approveChirp').checked;
+ const valid=data.voices.some(v=>v.id===voice),available=data.ready&&data.mic==='closed';
+ const tone=data.preview==='chirp';
+ $('level').textContent=volume;$('chirpLevel').textContent=chirp+'%';$('rate').textContent=(speed/100).toFixed(2)+'×';
+ meter('volume',volume,volume+' percent');meter('chirp_volume',chirp,chirp+' percent');meter('speed',speed,speed+' percent of normal speed');
+ $('phrase').textContent='“'+data.samples[$('sample').value]+'”';
+ $('mutelabel').textContent=volume?'Mute voice':'Unmute voice';$('mute').setAttribute('aria-pressed',String(volume===0));
+ $('muteNote').hidden=!!volume&&!!chirp;
+ $('mic').textContent=!online?'Offline':data.mic==='closed'?'Mic off':data.mic==='active'?'Mic in use':'Mic unknown';
+ $('micBadge').classList.toggle('alert',!online||data.mic!=='closed');
+ $('console').classList.toggle('up',online&&(available||active));$('console').classList.toggle('speaking',online&&data.playback==='playing');
+ $('choices').querySelectorAll('input').forEach(el=>el.checked=el.value===voice);
+ for(const id of ['volume','chirp_volume','mute','speed','sample','voices','approve','approveChirp'])$(id).disabled=locked;
+ $('up').disabled=locked||volume>=50;$('down').disabled=locked||!volume;$('normal').disabled=locked||speed===100;$('reset').disabled=locked||volume===3;
+ $('chirpUp').disabled=locked||chirp>=50;$('chirpDown').disabled=locked||!chirp;
+ $('guard').hidden=volume<=10;$('caution').textContent=`Confirm ${volume}% voice volume to test or save.`;
+ $('chirpGuard').hidden=chirp<=10;$('chirpCaution').textContent=`Confirm ${chirp}% chirp volume to test or save.`;
+ previewButton('test','playicon','playlabel','Test voice',active&&!tone,valid&&volume&&available&&voiceOK);
+ previewButton('testChirp','chirpIcon','chirpLabel','Test chirp',active&&tone,chirp&&available&&chirpOK);
+ $('save').disabled=locked||!valid||!voiceOK||!chirpOK||!changed();
+ $('dirty').textContent=changed()?'Unsaved changes':notice.startsWith('Settings saved')?'':'Settings saved';
+ let s=notice, bad=error;
+ if(!online){s='Dell offline. Reconnecting…';bad=true}
+ else if(active){s={preparing:tone?'Preparing chirp…':'Preparing voice…',playing:'Playing on the Dell…',stopping:'Stopping…'}[data.playback];bad=false}
+ else if(!s){
+  if(!available){s=data.mic==='active'?'Mic in use. Wait until the trial ends.':'Check the Dell connection or close other audio apps.';bad=true}
+  else if(!valid){s='Choose an installed voice.';bad=true}
+  else if(!volume||!chirp)s='Unmute both levels before starting a mic session.';
+  else if(!voiceOK||!chirpOK)s='Confirm the highlighted levels before saving.';
+  else s='Ready to test';
+ }
+ if($('message').textContent!==s)$('message').textContent=s;
+ $('message').classList.toggle('error',bad);
+ $('chirpFeedback').textContent=bad||(tone&&(active||notice))?s:'';
+ $('chirpFeedback').classList.toggle('error',bad);
+}
+function edit(field,value){
+ if(!draft||busy()||working||!online)return;
+ if(field==='volume'){$('approve').checked=false;if(value>0)lastVolume=value}
+ if(field==='chirp_volume')$('approveChirp').checked=false;
+ draft[field]=value;say('');update();
+}
+function finished(next,chirp){
+ if(next.playback==='complete')say(chirp?'Chirp finished on the Dell.':'Test finished on the Dell.');
+ else if(next.playback==='stopped')say('Test stopped.');
+ else if(next.playback==='failed')say('Playback failed. Check the Dell and retry.',true);
+}
+function accept(next){
+ if(!online)say('');
+ const active=busy(),dirty=changed(),prev=data;
+ if(!prev||JSON.stringify(next.voices)!==JSON.stringify(prev.voices))addVoices(next.voices);
+ if(!prev||prev.revision!==next.revision){
+  if(!dirty||working){draft={...next.settings};if(draft.volume)lastVolume=draft.volume}
+  else if(!keys.every(k=>draft[k]===next.settings[k])){say('Settings changed elsewhere. Review before saving.',true)}
+  $('approve').checked=false;$('approveChirp').checked=false;
+ }
+ data=next; online=true;
+ if(active&&!busy())finished(next,next.preview==='chirp');
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(refresh,!online?3200:busy()?300:document.hidden?30000:12000)}
+async function request(path,payload){
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),6000);
+ try{
+  const r=await fetch('/api/'+path,{method:payload?'POST':'GET',cache:'no-store',signal:abort.signal,...(payload?{headers:{'Content-Type':'application/json','X-Desk-Token':token},body:JSON.stringify(payload)}:{})});
+  if(!r.ok)throw new Error(String(r.status));
+  if(!payload)token=r.headers.get('X-Desk-Token');
+  return await r.json();
+ }finally{clearTimeout(timeout)}
+}
+async function refresh(){
+ if(working)return; // the action schedules its own refresh
+ if(reading){schedule();return} // an older read may be discarded after an action
+ const my=serial;reading=true;
+ try{const next=await request('state');if(my===serial)accept(next)}
+ catch{if(my===serial){online=false;say('Dell offline. Reconnecting…',true)}}
+ finally{reading=false;if(my===serial){update();schedule()}}
+}
+async function act(action,chirp=false){
+ if(working||!online)return;
+ const payload=action==='stop'?{}:{settings:{...draft},revision:data.revision};
+ if(action==='test')payload.sample=chirp?'chirp':$('sample').value;
+ if(action==='save'||action==='test'){
+  if(!chirp&&draft.volume>10){if(!$('approve').checked)return;payload.confirmVolume=draft.volume}
+  if((chirp||action==='save')&&draft.chirp_volume>10){if(!$('approveChirp').checked)return;payload.confirmChirpVolume=draft.chirp_volume}
+ }
+ serial++;working=true;clearTimeout(timer);say(action==='save'?'Saving…':action==='stop'?'Stopping…':'Starting test…');update();
+ try{
+  const next=await request(action,payload);accept(next);
+  if(action==='save')say('Settings saved on the Dell.');
+  else if(action==='stop'&&!busy())say('Test stopped.');
+  else if(action==='test'&&!busy())finished(next,chirp);
+ }catch(e){say(e.message==='409'?'The Dell is busy or settings changed. Check and retry.':e.message==='403'?'Connection renewed. Try again.':'Could not verify the action. Check the Dell.',true);}
+ finally{working=false;update();schedule();if(error)setTimeout(refresh,250)}
+}
+for(const id of ['volume','chirp_volume','speed'])$(id).addEventListener('input',e=>edit(id,Number(e.target.value)));
+for(const [key,up,down] of [['volume','up','down'],['chirp_volume','chirpUp','chirpDown']]){
+ $(up).onclick=()=>edit(key,Math.min(50,draft[key]+1));
+ $(down).onclick=()=>edit(key,Math.max(0,draft[key]-1));
+}
+$('mute').onclick=()=>edit('volume',draft.volume?0:lastVolume);$('reset').onclick=()=>edit('volume',3);$('normal').onclick=()=>edit('speed',100);
+$('approve').onchange=$('approveChirp').onchange=$('sample').onchange=()=>{say('');update()};
+$('test').onclick=()=>act(busy()?'stop':'test');
+$('testChirp').onclick=()=>act(busy()?'stop':'test',true);
+$('save').onclick=()=>act('save');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});refresh();
+</script>
+</body>
+</html>

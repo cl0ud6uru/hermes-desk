@@ -1,0 +1,5 @@
+# Copy to desk.local.toml, fill in a voice ID, and supply ELEVENLABS_API_KEY privately.
+# ElevenLabs usage may be billed; this is not the default.
+provider = "elevenlabs"
+elevenlabs_voice_id = ""
+elevenlabs_model = "eleven_multilingual_v2"

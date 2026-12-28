@@ -1,0 +1,18 @@
+# Copy to desk.local.toml and pass --config desk.local.toml for overrides.
+# Explicit selection only: gpt-live | elevenlabs | local. No automatic fallback.
+provider = "gpt-live"
+idle_seconds = 30
+call_seconds = 180
+stop_phrases = ["go to sleep", "hermes go to sleep", "hey hermes go to sleep", "end call", "end the call", "stop listening"]
+# Hey Hermes, local only; scores are 80 ms apart.
+threshold = 0.60
+confirmations = 3
+gain = 0.03
+
+# Used only in the alternative speech pipelines. No keys belong here.
+whisper_model = "base"
+local_url = "http://127.0.0.1:8765/v1/audio/speech"
+local_model = "piper"
+local_voice = "default"
+elevenlabs_voice_id = ""
+elevenlabs_model = "eleven_multilingual_v2"

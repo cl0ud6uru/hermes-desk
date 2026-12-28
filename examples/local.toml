@@ -1,0 +1,6 @@
+# Start tools.piper_server or point this at your own compatible private service.
+provider = "local"
+gain = 0.03
+local_url = "http://127.0.0.1:8765/v1/audio/speech"
+local_model = "piper"
+local_voice = "default"
