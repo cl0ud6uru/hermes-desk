@@ -172,3 +172,7 @@ Linux x86-64, Python 3.12, `uv`, `libasound.so.2`, and an installed Hermes envir
 ```
 
 The default proof explicitly asks for Hermes and requires one handoff per question. `--natural` exercises ordinary Live replies and reports the actual handoff count, which can be zero. Add `--follow-up` to repeat the answer without restating the original question, or `--local-speech` for real offline recognition, a real subscription text turn, and a temporary loopback Piper server. `--transport-only` uses a clearly labeled fixed test handler instead of the real Hermes agent. Neither test requires access to the sound card. `--save-test-reply NEW_FILE.wav` writes **only** the generated test's return audio; the normal client has no recording option. Model files, credentials, the venv, site overrides and test media are not in the source archive. For Piper use trusted matching `.onnx` and `.onnx.json` files from [the voice repository](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium); check licensing for any new voice.
+
+## License
+
+Hermes Desk is licensed under the [MIT License](LICENSE). Third-party dependencies, models, and voices retain their own licenses.

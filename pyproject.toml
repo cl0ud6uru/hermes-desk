@@ -1,6 +1,7 @@
 [project]
 name = "hermes-desk"
 version = "0.1.0"
+license = "MIT"
 description = "Standalone, wake-gated speakerphone client for Hermes"
 requires-python = ">=3.12,<3.13"
 dependencies = [
